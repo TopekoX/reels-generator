@@ -3,11 +3,15 @@
   "version": "0.1.0",
   "private": true,
   "description": "Local generator for vertical Indonesian educational videos (Remotion)",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "setup": "node scripts/setup.mjs",
     "config:check": "node core/config/check.ts",
     "db:migrate": "node db/migrate.ts",
+    "studio": "node cli/studio.ts",
+    "worker": "node worker/index.ts",
     "dev": "remotion studio src/index.ts",
     "render": "remotion render src/index.ts ReelsVideo out/reel.mp4 --props=content/default.json",
     "still": "remotion still src/index.ts DockerWhiteboard out/still-whiteboard.png --frame=90 && remotion still src/index.ts DockerPresenter out/still-presenter.png --frame=240 && remotion still src/index.ts DockerCode out/still-code.png --frame=240",
@@ -22,6 +26,7 @@
     "render:all": "npm run render:whiteboard && npm run render:presenter && npm run render:code"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "1.17.0",
     "@remotion/cli": "4.0.549",
     "react": "19.2.0",
     "react-dom": "19.2.0",

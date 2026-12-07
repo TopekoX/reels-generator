@@ -104,7 +104,7 @@ Interface `LlmProvider { research(), generateStructured(schema) }`. Usulan imple
 - Selalu periksa `stop_reason` (termasuk `refusal`, `max_tokens`, `pause_turn`).
 - Catat pemakaian token per job dan beri batas biaya.
 
-Cek ulang dokumentasi saat Fase 2 dimulai.
+Diimplementasikan di Fase 2 (`adapters/llm/claude.ts`): tool web memakai `allowed_callers: ["direct"]` agar hasil dan sitasi kembali langsung, `effort: "medium"`, dan `fallbacks: "default"`.
 
 ## 11. Riset dan kompetitor
 

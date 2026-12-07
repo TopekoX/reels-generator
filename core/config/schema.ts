@@ -45,6 +45,18 @@ const duration = z
   .strictObject({ min: z.number().min(6), target: z.number(), max: z.number().max(180) })
   .refine((d) => d.min <= d.target && d.target <= d.max, "need min <= target <= max");
 
+/** Spend limits and size of one research run. */
+const research = z
+  .strictObject({
+    model: z.enum(["claude-opus-5-5", "claude-sonnet-5-5"]).default("claude-opus-5-5"),
+    maxUsdPerRun: z.number().positive().default(1),
+    maxUsdPerMonth: z.number().positive().default(10),
+    maxSearches: z.int().min(0).max(20).default(6),
+    maxFetches: z.int().min(0).max(20).default(5),
+    windowDays: z.int().min(1).max(365).default(30),
+  })
+  .prefault({});
+
 /** One clone = one channel. No secrets belong here; unknown keys are rejected. */
 export const projectSchema = z.strictObject({
   name: slug,
@@ -58,6 +70,7 @@ export const projectSchema = z.strictObject({
   format: z.strictObject({ width: z.literal(VIDEO.width), height: z.literal(VIDEO.height), fps: z.literal(VIDEO.fps) }),
   styleId: z.enum(STYLE_IDS),
   voice,
+  research,
   competitors: z.array(z.strictObject({ name: text, urls: z.array(webUrl).min(1) })).default([]),
   researchSources: z.array(webUrl).default([]),
   accounts: z

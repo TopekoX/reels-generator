@@ -50,6 +50,11 @@ export const createJobs = (db: DatabaseSync, now: () => number = Date.now) => {
   return {
     get,
 
+    getByKey(idempotencyKey: string): Job | undefined {
+      const row = db.prepare("SELECT * FROM jobs WHERE idempotency_key = ?").get(idempotencyKey) as Row | undefined;
+      return row && toJob(row);
+    },
+
     /** Same key = same job: nothing new is created. A key reused for different work is an error. */
     enqueue(input: { type: string; payload: unknown; idempotencyKey: string; runAt?: number; maxAttempts?: number }) {
       const payload = JSON.stringify(input.payload ?? null);
@@ -74,7 +79,7 @@ export const createJobs = (db: DatabaseSync, now: () => number = Date.now) => {
      * while attempts remain, otherwise marked failed. Use maxAttempts 1 for work that must
      * not be repeated blindly, such as publishing.
      */
-    claim(leaseMs: number): Job | undefined {
+    claim(leaseMs: number, onlyId: number | null = null): Job | undefined {
       const time = now();
       return transaction(db, () => {
         db.prepare(
@@ -83,11 +88,12 @@ export const createJobs = (db: DatabaseSync, now: () => number = Date.now) => {
         const row = db
           .prepare(
             `UPDATE jobs SET status = 'running', attempts = attempts + 1, lease_until = ?, updated_at = ?
-             WHERE id = (SELECT id FROM jobs WHERE (status = 'queued' AND run_at <= ?) OR (status = 'running' AND lease_until <= ?)
+             WHERE id = (SELECT id FROM jobs WHERE ((status = 'queued' AND run_at <= ?) OR (status = 'running' AND lease_until <= ?))
+                           AND (? IS NULL OR id = ?)
                          ORDER BY run_at, id LIMIT 1)
              RETURNING *`,
           )
-          .get(time + leaseMs, time, time, time) as Row | undefined;
+          .get(time + leaseMs, time, time, time, onlyId, onlyId) as Row | undefined;
         return row && toJob(row);
       });
     },

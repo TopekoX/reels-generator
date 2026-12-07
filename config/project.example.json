@@ -9,6 +9,14 @@
   "format": { "width": 1080, "height": 1920, "fps": 30 },
   "styleId": "whiteboard",
   "voice": { "provider": "none", "rate": 1 },
+  "research": {
+    "model": "claude-opus-5-5",
+    "maxUsdPerRun": 1,
+    "maxUsdPerMonth": 10,
+    "maxSearches": 6,
+    "maxFetches": 5,
+    "windowDays": 30
+  },
   "competitors": [],
   "researchSources": [],
   "accounts": [],

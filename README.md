@@ -1,6 +1,6 @@
 # Reels Generator — AI Content Studio (template)
 
-Template repository: satu clone untuk satu kanal konten. Yang **sudah ada**: pembuat video vertikal (1080×1920, 30 FPS) dengan tiga gaya dan narasi TTS, serta fondasi proyek (konfigurasi, database, antrean job, log). Yang **belum ada**: dashboard, worker, riset, penulisan naskah, QC, publikasi, jadwal, analitik. Lihat [roadmap](docs/IMPLEMENTATION_ROADMAP.md).
+Template repository: satu clone untuk satu kanal konten. Yang **sudah ada**: pembuat video vertikal (1080×1920, 30 FPS) dengan tiga gaya dan narasi TTS, serta fondasi proyek (konfigurasi, database, antrean job, log, worker) dan mesin riset lewat CLI. Yang **belum ada**: dashboard, penulisan ide dan naskah, QC, publikasi, jadwal, analitik. Lihat [roadmap](docs/IMPLEMENTATION_ROADMAP.md).
 
 ## Setup
 Butuh Node.js 24+.
@@ -39,6 +39,39 @@ Lalu isi `config/project.json` dan kunci di `.env`. Keduanya, beserta `workspace
 Data lokal: `workspace/db/studio.sqlite` (migrasi di `db/migrations/`, jalankan `npm run db:migrate`), log di `workspace/logs/`.
 
 Lisensi: Remotion gratis untuk individu dan perusahaan sampai 3 orang; baca <https://www.remotion.dev/docs/license> sebelum memakai.
+
+## Riset
+Butuh `ANTHROPIC_API_KEY` di `.env` (berbayar). Perintah kompetitor dan video bisa dipakai tanpa kunci, kecuali `analyze`.
+
+```bash
+npm run studio -- competitor add "Nama Kanal" --url https://www.youtube.com/@contoh
+npm run studio -- video add https://youtu.be/xxxx --competitor "Nama Kanal" --transcript transkrip.txt --notes catatan.md
+npm run studio -- video analyze 1 --now
+npm run studio -- competitor compare
+
+npm run studio -- research new "Riset AI coding 30 hari terakhir untuk audiens Indonesia" \
+  --keyword "AI coding" --url https://contoh.com/artikel --doc referensi.md --competitor "Nama Kanal" --days 30 --now
+npm run studio -- research list
+npm run studio -- --help
+```
+Tanpa `--now`, pekerjaan masuk antrean dan dikerjakan `npm run worker` (atau `npm run worker -- --once`).
+
+- File untuk `--doc`, `--transcript`, `--notes`: `.txt`/`.md`, maksimal 200 KB, di dalam `workspace/inbox/`.
+- Laporan: `workspace/research/riset-<id>.md`. Data lengkap: `npm run studio -- research show <id>`.
+- Video **tidak** ditonton atau diunduh. Tanpa transkrip/catatan, video hanya tersimpan sebagai referensi.
+- Video ikut dalam riset hanya bila terhubung ke kompetitor yang dipilih dengan `--competitor`.
+
+**Cara membaca laporan**
+- Setiap temuan menunjuk sumber `[S1]`. Daftar sumber disusun aplikasi dari hasil pencarian, bukan ditulis model.
+- Angka performa (views, likes, pengikut, dll.) dibuang bila tidak ada di teks sumbernya. Ini pemeriksaan berbasis pola: ia tidak menangkap klaim samar atau angka yang ditulis dengan huruf, dan tidak menilai apakah sumbernya benar. **Periksa sumbernya sebelum dipakai.**
+- Keyakinan "rendah" bila hanya satu situs. Tren "didukung" bila minimal dua situs bertanggal dalam rentang.
+
+**Biaya dan privasi**
+- Batas di `research` pada `config/project.json`: `maxUsdPerRun` (1), `maxUsdPerMonth` (10), `maxSearches`, `maxFetches`, `model`.
+- Batas diperiksa **di antara** panggilan API, jadi satu panggilan masih bisa melewatinya. Angka biaya adalah perkiraan; pasang juga batas belanja di Console.
+- Instruksi, kata kunci, URL, dokumen, transkrip, dan catatan dikirim ke Claude API. Dokumen dan transkrip hanya masuk ke langkah analisis yang tidak punya akses web.
+- Riset yang gagal tidak diulang otomatis (agar tidak membayar dua kali); buat riset baru.
+- Bila model menolak, permintaan diulang di server pada model cadangan (`fallbacks`).
 
 ## Preview
 ```bash

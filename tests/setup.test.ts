@@ -15,7 +15,7 @@ describe("setup", () => {
     await cp(".env.example", path.join(root, ".env.example"));
     const paths = projectPaths(root);
 
-    expect(await setup(root)).toEqual({ created: ["config/project.json", ".env"], migrations: ["001_init.sql"] });
+    expect(await setup(root)).toEqual({ created: ["config/project.json", ".env"], migrations: ["001_init.sql", "002_research.sql"] });
     for (const dir of paths.dirs) expect((await stat(dir)).isDirectory()).toBe(true);
     expect((await loadProjectConfig(paths.config)).name).toBe("kanal-contoh");
 

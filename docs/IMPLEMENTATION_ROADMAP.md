@@ -18,7 +18,7 @@ Tiap fase dimulai setelah fase sebelumnya diperiksa dan disetujui.
 
 Empat dokumen di `docs/`. Tidak ada kode yang diubah.
 
-## Fase 1 — Fondasi (selesai dikerjakan, menunggu persetujuan)
+## Fase 1 — Fondasi (selesai)
 
 Catatan pelaksanaan:
 - Penanganan `npm audit` dikerjakan sebelum skema, agar versi Zod sama dengan yang dipakai Remotion. Hasil: 17 → 0 temuan.
@@ -39,7 +39,14 @@ Urutan:
 
 Selesai bila: clone bersih bisa `install → setup → migrate`; config salah ditolak dengan pesan jelas; semua perintah lama berfungsi.
 
-## Fase 2 — Riset
+## Fase 2 — Riset (kode selesai; riset dengan API asli BELUM diuji)
+
+Catatan pelaksanaan:
+- Kriteria "satu riset nyata menghasilkan laporan" **belum terpenuhi**: belum ada API key. Yang teruji: SDK asli terhadap server tiruan dan model tiruan.
+- Ditunda: dashboard dan API server (antarmuka hanya CLI). Perlu keputusan kapan dikerjakan.
+- Belum ada: penemuan kompetitor otomatis, dokumen PDF, API resmi platform untuk data video.
+- Penjagaan URL tanpa resolusi DNS, karena aplikasi tidak mengunduh URL sendiri (yang mengunduh tool server penyedia LLM).
+- Folder tambahan di luar arsitektur: `cli/`.
 
 Adapter LLM; input (instruksi, kata kunci, URL, dokumen); penjagaan URL; penyimpanan sumber; manajemen kompetitor; analisis video hanya dari data yang diizinkan; laporan dengan keyakinan dan keterbatasan; batas biaya. Worker pertama. Antarmuka awal lewat CLI/API; dashboard minimal dimulai di sini.
 

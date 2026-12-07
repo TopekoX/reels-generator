@@ -10,11 +10,14 @@ Plan and decisions: `docs/ARCHITECTURE.md`, `docs/IMPLEMENTATION_ROADMAP.md`, `d
 - `npm run render` — render `content/default.json` with its own `style`
 - `npm run voice` / `npm run render:voice` — TTS narration (`scripts/voiceover.mjs`, providers in `scripts/voice/`)
 - `npm run setup` / `npm run config:check` / `npm run db:migrate` — local files, config validation, database
+- `npm run studio -- <group> <action>` (research, competitor, video) / `npm run worker`
 - `npm run typecheck` / `npm test` — must pass before claiming work is done
 - `npm run test:render` — real renders; run after touching `src/`, TTS or dependencies
 
 ## Layout
-- `core/` — config schema, paths, redacting logger; `db/` — SQLite migrations and job queue
+- `core/` — config schema, paths, redacting logger, `research/` (engine, verification, report)
+- `db/` — SQLite migrations and repositories; `adapters/` — LLM provider (Claude), document reader
+- `worker/` — job processing; `cli/` — `studio` commands
 - `config/project.example.json` — channel profile (`config/project.json` is local)
 - `content/default.json` — shared content schema (`style`, title, points, outro, `theme` overrides)
 - `src/lib/` — schema + validation, theme presets/`resolveTheme`, `buildTimeline`, code tokenizer (pure, unit-tested)
@@ -25,6 +28,7 @@ Plan and decisions: `docs/ARCHITECTURE.md`, `docs/IMPLEMENTATION_ROADMAP.md`, `d
 ## Rules
 - Implement one roadmap phase at a time and stop for approval. Keep dependencies minimal.
 - Follow `docs/TTS_PRESERVATION.md`; do not rewrite or duplicate the TTS module.
+- Research: sources come only from tool results; never add fields or text that estimate competitor metrics. Tests never call a paid API.
 - No niche, account, or credential in code; `core/` must not know any niche.
 - Publishing never runs without user approval.
 - `core/` and `db/` run directly in Node: import with `.ts` extensions, no enums or namespaces.
