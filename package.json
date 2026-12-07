@@ -11,6 +11,7 @@
     "render:voice": "npm run voice && remotion render src/index.ts ReelsVideo out/reel-voice.mp4 --props=content/voiced.json",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:render": "vitest run --config vitest.render.config.ts",
     "render:whiteboard": "remotion render src/index.ts DockerWhiteboard out/docker-whiteboard.mp4",
     "render:presenter": "remotion render src/index.ts DockerPresenter out/docker-presenter.mp4",
     "render:code": "remotion render src/index.ts DockerCode out/docker-code.mp4",
