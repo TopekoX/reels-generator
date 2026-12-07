@@ -6,7 +6,8 @@ import { tempDir } from "../../tests/helpers";
 import { PROVIDERS } from "../../scripts/voice/providers.mjs";
 import example from "../../config/project.example.json";
 import { loadProjectConfig } from "./load";
-import { projectSchema } from "./schema";
+import * as renderer from "../../src/lib/content";
+import { projectSchema, STYLE_IDS, VIDEO } from "./schema";
 
 const issues = (patch: object) => {
   const result = projectSchema.safeParse({ ...example, ...patch });
@@ -14,6 +15,11 @@ const issues = (patch: object) => {
 };
 
 describe("project schema", () => {
+  it("matches the renderer's styles and video format", () => {
+    expect(STYLE_IDS).toEqual(renderer.STYLE_IDS);
+    expect(VIDEO).toEqual(renderer.VIDEO);
+  });
+
   it("accepts the example", () => {
     expect(issues({})).toEqual([]);
   });

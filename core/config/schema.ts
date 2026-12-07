@@ -1,7 +1,10 @@
 import { z } from "zod";
 // @ts-expect-error plain ESM script without type declarations
 import { resolveVoice } from "../../scripts/voice/lib.mjs";
-import { STYLE_IDS, VIDEO } from "../../src/lib/content.ts";
+
+// Mirrors the renderer (src/lib/content.ts) without importing it; a test keeps them equal.
+export const STYLE_IDS = ["whiteboard", "animation-presenter", "code-explainer"] as const;
+export const VIDEO = { width: 1080, height: 1920, fps: 30 } as const;
 
 const text = z.string().trim().min(1);
 const slug = z.string().regex(/^[a-z0-9][a-z0-9-]*$/, "use lowercase letters, digits and dashes");
