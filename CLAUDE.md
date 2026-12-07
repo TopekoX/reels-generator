@@ -6,6 +6,7 @@ Local generator for vertical (1080×1920, 30 FPS) Indonesian educational videos.
 - `npm run dev` — Remotion Studio preview
 - `npm run render:whiteboard|presenter|code|all` — render the Docker examples to `out/`
 - `npm run render` — render `content/default.json` with its own `style`
+- `npm run voice` / `npm run render:voice` — TTS narration (`scripts/voiceover.mjs`, providers in `scripts/voice/`)
 - `npm run typecheck` / `npm test` — must pass before claiming work is done
 
 ## Layout

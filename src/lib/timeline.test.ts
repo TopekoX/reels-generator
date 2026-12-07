@@ -33,4 +33,14 @@ describe("buildTimeline", () => {
   it("scales with durationSeconds", () => {
     expect(buildTimeline({ ...base, durationSeconds: 15 }, 30).total).toBe(450);
   });
+
+  it("stretches only the scenes whose narration does not fit", () => {
+    const clip = (seconds: number) => ({ src: "x.wav", seconds });
+    const plain = buildTimeline(base, 30);
+    const tl = buildTimeline({ ...base, audio: { intro: clip(1), points: [clip(10), null], outro: null } }, 30);
+    expect(tl.intro.duration).toBe(plain.intro.duration);
+    expect(tl.points[0].duration).toBe(Math.ceil(10.8 * 30));
+    expect(tl.points[1]).toEqual({ from: tl.points[0].from + tl.points[0].duration, duration: plain.points[1].duration });
+    expect(tl.total).toBe(tl.outro.from + tl.outro.duration);
+  });
 });

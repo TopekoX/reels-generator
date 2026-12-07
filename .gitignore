@@ -1,6 +1,10 @@
 node_modules/
 .env
 .env.*
+!.env.example
+public/voiceover/
+content/voiced.json
+.venv/
 out/
 build/
 dist/

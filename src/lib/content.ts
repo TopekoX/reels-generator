@@ -14,7 +14,19 @@ export type Point = {
   code?: string;
   /** Window title for the code block, e.g. "Dockerfile". */
   codeTitle?: string;
+  /** Spoken text; defaults to `text`. */
+  narration?: string;
 };
+
+export type VoiceSettings = {
+  provider: "none" | "edge" | "elevenlabs" | "google";
+  voice?: string;
+  model?: string;
+  /** 0.7 - 1.2 */
+  rate?: number;
+};
+
+export type AudioClip = { src: string; seconds: number };
 
 export type ThemeOverrides = {
   fontFamily?: string;
@@ -53,6 +65,12 @@ export type ReelContent = {
   outro: string;
   durationSeconds: number;
   theme?: ThemeOverrides;
+  /** Read by `npm run voice`, not by the renderer. */
+  voice?: VoiceSettings;
+  introNarration?: string;
+  outroNarration?: string;
+  /** Written by `npm run voice`; do not edit by hand. */
+  audio?: { intro: AudioClip | null; points: (AudioClip | null)[]; outro: AudioClip | null };
 };
 
 /** Returns a list of human-readable problems; empty when the content is valid. */

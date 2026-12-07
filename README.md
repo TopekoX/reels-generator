@@ -63,6 +63,41 @@ All styles read the same file (`content/default.json`):
 
 Each style uses what it needs: `image` for whiteboard and presenter, `code` for code-explainer (which falls back to `image`). `caption` appears as a bar near the bottom, above the Reels UI zone, in every style.
 
+## Suara (text-to-speech)
+Pilih penyedia di `voice` pada file konten. Bawaannya `none` (tanpa narasi).
+
+```json
+"voice": { "provider": "edge", "voice": "id-ID-ArdiNeural", "rate": 1 }
+```
+
+```bash
+npm run render:voice                      # pakai pengaturan di content/default.json -> out/reel-voice.mp4
+npm run voice -- --provider edge          # coba penyedia lain tanpa mengedit file
+npm run voice -- --content konten.json    # file konten sendiri
+npx remotion render src/index.ts ReelsVideo out/x.mp4 --props=content/voiced.json
+```
+
+| provider | biaya | `voice` bawaan | catatan |
+|---|---|---|---|
+| `edge` | gratis | `id-ID-GadisNeural` (pria: `id-ID-ArdiNeural`) | Online. Memakai layanan Microsoft Edge secara tidak resmi: bisa berhenti kapan saja dan hak pakai komersialnya tidak jelas. |
+| `elevenlabs` | berbayar | wajib diisi (voice ID) | `model` bawaan `eleven_multilingual_v2`. Perlu `ELEVENLABS_API_KEY`. |
+| `google` | berbayar | `id-ID-Standard-A` | Perlu `GOOGLE_TTS_ACCESS_TOKEN` atau `GOOGLE_TTS_API_KEY`. |
+
+Cek ketentuan lisensi penyedia sebelum memublikasikan. Provider online mengirim teks narasi ke layanan mereka.
+
+**Pemasangan penyedia gratis**
+```bash
+python3 -m venv .venv && .venv/bin/pip install edge-tts
+```
+Lalu salin `.env.example` ke `.env` dan aktifkan baris `EDGE_TTS_BIN`. Kunci API juga diisi di `.env`.
+
+**Perilaku**
+- Teks yang dibacakan: judul + subjudul, `text` tiap poin, dan `outro`. Ganti dengan `introNarration`, `points[].narration`, `outroNarration`.
+- Scene diperpanjang bila narasinya lebih lama, jadi total video bisa melebihi `durationSeconds`.
+- Audio disimpan di `public/voiceover/` dan dipakai ulang bila teks serta pengaturan sama.
+- `content/voiced.json` adalah hasil generate: jalankan `npm run voice` lagi setelah mengubah konten.
+- `rate`: 0.7 - 1.2.
+
 ## Customising look and feel
 Each style has defaults in `src/lib/theme.ts`; override any part per video with `theme`:
 

@@ -26,5 +26,6 @@
     }
   ],
   "outro": "Ikuti untuk belajar teknologi lainnya!",
-  "durationSeconds": 24
+  "durationSeconds": 24,
+  "voice": { "provider": "none", "rate": 1 }
 }

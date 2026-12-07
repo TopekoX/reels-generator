@@ -7,6 +7,8 @@
     "dev": "remotion studio src/index.ts",
     "render": "remotion render src/index.ts ReelsVideo out/reel.mp4 --props=content/default.json",
     "still": "remotion still src/index.ts DockerWhiteboard out/still-whiteboard.png --frame=90 && remotion still src/index.ts DockerPresenter out/still-presenter.png --frame=240 && remotion still src/index.ts DockerCode out/still-code.png --frame=240",
+    "voice": "node scripts/voiceover.mjs",
+    "render:voice": "npm run voice && remotion render src/index.ts ReelsVideo out/reel-voice.mp4 --props=content/voiced.json",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "render:whiteboard": "remotion render src/index.ts DockerWhiteboard out/docker-whiteboard.mp4",
