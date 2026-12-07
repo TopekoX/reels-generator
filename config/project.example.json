@@ -1,0 +1,16 @@
+{
+  "name": "kanal-contoh",
+  "niche": "Ganti dengan niche kanal Anda",
+  "audience": "Ganti dengan target audiens",
+  "language": "id-ID",
+  "tone": "Santai, jelas, tidak menggurui",
+  "contentPillars": ["Dasar-dasar", "Tips praktis"],
+  "durationSeconds": { "min": 15, "target": 30, "max": 60 },
+  "format": { "width": 1080, "height": 1920, "fps": 30 },
+  "styleId": "whiteboard",
+  "voice": { "provider": "none", "rate": 1 },
+  "competitors": [],
+  "researchSources": [],
+  "accounts": [],
+  "schedule": { "timezone": "Asia/Jakarta", "slots": [] }
+}

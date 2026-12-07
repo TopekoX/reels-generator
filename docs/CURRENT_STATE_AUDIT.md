@@ -1,6 +1,6 @@
 # Audit Kondisi Saat Ini (Fase 0)
 
-Tanggal audit: 2026-12-07. Lihat juga [TTS_PRESERVATION.md](TTS_PRESERVATION.md), [ARCHITECTURE.md](ARCHITECTURE.md), [IMPLEMENTATION_ROADMAP.md](IMPLEMENTATION_ROADMAP.md).
+Tanggal audit: 2026-12-07. **Potret sebelum Fase 1**; versi, jumlah test, status commit, dan `npm audit` di bawah sudah berubah (lihat roadmap). Lihat juga [TTS_PRESERVATION.md](TTS_PRESERVATION.md), [ARCHITECTURE.md](ARCHITECTURE.md), [IMPLEMENTATION_ROADMAP.md](IMPLEMENTATION_ROADMAP.md).
 
 ## 1. Ringkasan
 

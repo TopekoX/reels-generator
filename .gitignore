@@ -5,6 +5,8 @@ node_modules/
 public/voiceover/
 content/voiced.json
 .venv/
+config/project.json
+workspace/
 out/
 build/
 dist/

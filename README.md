@@ -1,14 +1,44 @@
-# Reels Generator
+# Reels Generator — AI Content Studio (template)
 
-Generates vertical (1080×1920, 30 FPS) Indonesian educational videos with Remotion. Phase 2 adds three reusable visual styles that share one content schema.
+Template repository: satu clone untuk satu kanal konten. Yang **sudah ada**: pembuat video vertikal (1080×1920, 30 FPS) dengan tiga gaya dan narasi TTS, serta fondasi proyek (konfigurasi, database, antrean job, log). Yang **belum ada**: dashboard, worker, riset, penulisan naskah, QC, publikasi, jadwal, analitik. Lihat [roadmap](docs/IMPLEMENTATION_ROADMAP.md).
 
 ## Setup
-Requires Node.js 20+.
+Butuh Node.js 24+.
 
 ```bash
 npm install
+npm run setup          # config/project.json, .env, workspace/, database
+npm run config:check   # setelah mengedit config/project.json
 ```
-Remotion downloads a headless Chrome on first preview/render.
+Remotion mengunduh Chrome headless saat preview/render pertama.
+
+## Membuat clone untuk niche baru
+```bash
+git clone <url-repo-induk> kanal-olahraga
+cd kanal-olahraga
+git remote rename origin upstream   # ambil pembaruan: git pull upstream main
+npm install && npm run setup
+```
+Lalu isi `config/project.json` dan kunci di `.env`. Keduanya, beserta `workspace/`, diabaikan Git sehingga tiap clone terpisah.
+
+| Field `config/project.json` | Isi |
+|---|---|
+| `name` | huruf kecil, angka, tanda hubung |
+| `niche`, `audience`, `tone`, `contentPillars` | profil kanal |
+| `language` | misalnya `id-ID` |
+| `durationSeconds` | `min` ≤ `target` ≤ `max` (6–180) |
+| `format` | saat ini hanya 1080×1920 30 FPS |
+| `styleId` | `whiteboard`, `animation-presenter`, `code-explainer` |
+| `voice` | sama dengan `voice` pada konten (lihat Suara) |
+| `competitors`, `researchSources` | URL http(s) |
+| `accounts` | `id`, `platform`, `handle` saja; **tanpa** token atau password |
+| `schedule` | `timezone` dan `slots` (`day`, `time`) |
+
+**Penting:** saat ini `project.json` baru divalidasi, **belum dipakai** oleh render atau TTS. Video masih diatur oleh file konten (`content/*.json`). Penghubungannya ada di fase berikutnya.
+
+Data lokal: `workspace/db/studio.sqlite` (migrasi di `db/migrations/`, jalankan `npm run db:migrate`), log di `workspace/logs/`.
+
+Lisensi: Remotion gratis untuk individu dan perusahaan sampai 3 orang; baca <https://www.remotion.dev/docs/license> sebelum memakai.
 
 ## Preview
 ```bash
@@ -129,8 +159,11 @@ Create a `StyleDefinition` (`Background`, `Intro`, `Point`, `Outro`) in `src/sty
 ## Checks
 ```bash
 npm run typecheck
-npm test
+npm test              # unit dan integrasi cepat
+npm run test:render   # render sungguhan (lambat)
 ```
 
 ## Structure
+`core/` (konfigurasi, log) · `db/` (SQLite, migrasi, antrean) · `config/` · `scripts/` (setup, TTS) · `tests/`
+
 `src/lib` (schema, theme, timeline, code tokenizer) · `src/components` (AnimatedText, ImageSlot, Caption, SceneTransition, CodeWindow, PresenterAvatar, HandUnderline, StyledVideo) · `src/styles` (one file per style) · `src/ReelsVideo.tsx` · `src/Root.tsx`

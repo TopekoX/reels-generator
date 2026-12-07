@@ -6,11 +6,14 @@
     "jsx": "react-jsx",
     "strict": true,
     "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "types": ["node"],
     "skipLibCheck": true,
     "resolveJsonModule": true,
     "esModuleInterop": true,
     "isolatedModules": true,
     "lib": ["ES2022", "DOM"]
   },
-  "include": ["src", "scripts", "tests", "content", "remotion.config.ts", "vitest.config.ts", "vitest.render.config.ts"]
+  "include": ["src", "scripts", "tests", "core", "db", "config", "content", "remotion.config.ts", "vitest.config.ts", "vitest.render.config.ts"]
 }

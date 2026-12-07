@@ -1,0 +1,77 @@
+import { z } from "zod";
+// @ts-expect-error plain ESM script without type declarations
+import { resolveVoice } from "../../scripts/voice/lib.mjs";
+import { STYLE_IDS, VIDEO } from "../../src/lib/content.ts";
+
+const text = z.string().trim().min(1);
+const slug = z.string().regex(/^[a-z0-9][a-z0-9-]*$/, "use lowercase letters, digits and dashes");
+
+const webUrl = z
+  .url({ protocol: /^https?$/, error: "must be a http(s) URL" })
+  .refine((value) => {
+    const url = URL.parse(value);
+    return !url || (!url.username && !url.password);
+  }, "must not contain a username or password");
+
+const timezone = z.string().refine((zone) => {
+  try {
+    new Intl.DateTimeFormat("en", { timeZone: zone });
+    return true;
+  } catch {
+    return false;
+  }
+}, "unknown time zone (example: Asia/Jakarta)");
+
+/** Same shape as `voice` in a content file; the rules are the TTS module's own. */
+const voice = z
+  .strictObject({
+    provider: z.enum(["none", "edge", "elevenlabs", "google"]),
+    voice: text.optional(),
+    model: text.optional(),
+    rate: z.number().optional(),
+  })
+  .superRefine((value, ctx) => {
+    try {
+      resolveVoice({ voice: value });
+    } catch (e) {
+      ctx.addIssue({ code: "custom", message: (e as Error).message });
+    }
+  });
+
+const duration = z
+  .strictObject({ min: z.number().min(6), target: z.number(), max: z.number().max(180) })
+  .refine((d) => d.min <= d.target && d.target <= d.max, "need min <= target <= max");
+
+/** One clone = one channel. No secrets belong here; unknown keys are rejected. */
+export const projectSchema = z.strictObject({
+  name: slug,
+  niche: text,
+  audience: text,
+  language: z.string().regex(/^[a-z]{2,3}(-[A-Z]{2})?$/, "use a code such as id-ID or en"),
+  tone: text,
+  contentPillars: z.array(text).min(1),
+  durationSeconds: duration,
+  // The renderer only produces this format today.
+  format: z.strictObject({ width: z.literal(VIDEO.width), height: z.literal(VIDEO.height), fps: z.literal(VIDEO.fps) }),
+  styleId: z.enum(STYLE_IDS),
+  voice,
+  competitors: z.array(z.strictObject({ name: text, urls: z.array(webUrl).min(1) })).default([]),
+  researchSources: z.array(webUrl).default([]),
+  accounts: z
+    .array(z.strictObject({ id: slug, platform: z.enum(["youtube", "tiktok", "instagram", "facebook"]), handle: text }))
+    .default([])
+    .refine((list) => new Set(list.map((a) => a.id)).size === list.length, "account ids must be unique"),
+  schedule: z.strictObject({
+    timezone,
+    slots: z
+      .array(
+        z.strictObject({
+          day: z.enum(["mon", "tue", "wed", "thu", "fri", "sat", "sun"]),
+          time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "use HH:MM"),
+        }),
+      )
+      .default([]),
+  }),
+});
+
+export type ProjectConfig = z.infer<typeof projectSchema>;

@@ -99,7 +99,11 @@ Adapter `AudioService` hanya: menyusun file konten dari storyboard, menjalankan 
 
 Satu perubahan yang kelak diperlukan untuk multi-bahasa, **menunggu persetujuan**: `google` menurunkan `languageCode` dari nama voice (`id-ID-…` → `id-ID`), sehingga perilaku bawaan tidak berubah.
 
-## 9. Jaring pengaman sebelum Fase 1
+## 9. Jaring pengaman (terpasang di Fase 1)
+
+Test: `scripts/voice/providers.test.ts`, `scripts/voiceover.test.ts`, `tests/render.integration.ts`. Tag Git `baseline-fase-0` menandai kondisi sebelum Fase 1. Selama Fase 1 modul TTS tidak diubah.
+
+Rencana semula:
 
 1. Commit baseline.
 2. Test karakterisasi, dengan `fetch` tiruan yang jelas hanya untuk test:

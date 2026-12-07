@@ -14,11 +14,18 @@ Tiap fase dimulai setelah fase sebelumnya diperiksa dan disetujui.
 6. Pertahankan semua perintah npm yang ada.
 7. Satu fase satu branch.
 
-## Fase 0 — Audit (selesai, menunggu persetujuan)
+## Fase 0 — Audit (selesai, disetujui)
 
 Empat dokumen di `docs/`. Tidak ada kode yang diubah.
 
-## Fase 1 — Fondasi
+## Fase 1 — Fondasi (selesai dikerjakan, menunggu persetujuan)
+
+Catatan pelaksanaan:
+- Penanganan `npm audit` dikerjakan sebelum skema, agar versi Zod sama dengan yang dipakai Remotion. Hasil: 17 → 0 temuan.
+- Database memakai `node:sqlite`; Node 24+ menjadi syarat.
+- Migrasi pertama hanya membuat `jobs`. Tabel lain pada model data ditambahkan lewat migrasi di fase yang memakainya.
+- `core/` dan `db/` punya `package.json` sendiri (`"type": "module"`) agar `src/` tidak terpengaruh.
+- File tambahan di luar daftar: `core/paths.ts`, `core/config/check.ts`, `db/jobs.ts`, `tests/`, `vitest.render.config.ts`.
 
 Urutan:
 1. Commit baseline.

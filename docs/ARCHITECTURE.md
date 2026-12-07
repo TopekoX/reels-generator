@@ -45,7 +45,7 @@ docs/
 
 | Kebutuhan | Usulan | Catatan |
 |---|---|---|
-| Database | SQLite | satu pengguna per clone; `node:sqlite` (tanpa dependency, cek status stabilitas di versi Node target) atau `better-sqlite3` |
+| Database | SQLite | satu pengguna per clone; dipakai `node:sqlite` (tanpa dependency, Node 24+) |
 | Validasi | Zod | untuk config, storyboard, keluaran LLM |
 | API | `node:http` atau server ringan | diputuskan di Fase 1 |
 | Dashboard | React + Vite | React sudah ada |
