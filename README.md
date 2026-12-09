@@ -1,6 +1,64 @@
 # Reels Generator — AI Content Studio (template)
 
-Template repository: satu clone untuk satu kanal konten. Yang **sudah ada**: pembuat video vertikal (1080×1920, 30 FPS) dengan tiga gaya dan narasi TTS, serta fondasi proyek (konfigurasi, database, antrean job, log, worker) dan mesin riset lewat CLI. Yang **belum ada**: dashboard, penulisan ide dan naskah, QC, publikasi, jadwal, analitik. Lihat [roadmap](docs/IMPLEMENTATION_ROADMAP.md).
+Template repository: satu clone untuk satu kanal konten. Yang **sudah ada** (lewat CLI): pembuat video vertikal (1080×1920, 30 FPS) dengan tiga gaya dan narasi TTS, riset, ide dan naskah, produksi, review dan persetujuan, publikasi YouTube, jadwal, dan analytics. Yang **belum ada**: dashboard, dan platform selain YouTube. Integrasi YouTube **belum diuji dengan akun nyata**. Lihat [roadmap](docs/IMPLEMENTATION_ROADMAP.md).
+
+Baru mulai? Baca [Cara menggunakan](#cara-menggunakan).
+
+## Cara menggunakan
+
+Alur dari nol sampai terbit. Semua perintah dijalankan dari folder project; `npm run studio -- help` menampilkan daftar lengkapnya. Detail tiap langkah ada di bab-bab setelah ini.
+
+### 1. Setup sekali
+```bash
+npm install
+npm run setup          # membuat config/project.json, .env, workspace/, database
+```
+- **`config/project.json`:** isi profil kanal: niche, bahasa, `accounts`, `schedule.timezone` dan `schedule.slots`.
+- **`.env`:** isi `ANTHROPIC_API_KEY` (riset, ide, naskah) dan kunci TTS bila perlu. Edge-TTS gratis tetapi hak komersialnya tidak jelas (lihat bab Suara).
+- Lalu `npm run config:check`.
+
+### 2. Riset, ide, dan naskah
+```bash
+npm run studio -- research new "tren konten Docker untuk pemula" --keyword docker --now
+npm run studio -- idea generate --research 1 --now     # atau: idea add "judul" --angle ... --pillar ... --hook ... --rationale ...
+npm run studio -- idea approve 1
+npm run studio -- brief new 1 --now
+npm run studio -- script new 1 --now
+npm run studio -- script show 1                         # baca; bisa disunting dengan script draft / script edit
+npm run studio -- script approve 1
+```
+Langkah dengan `--now` memanggil model dan **berbayar**. Tanpa `--now`, pekerjaan masuk antrean dan dijalankan oleh `npm run worker`.
+
+### 3. Produksi dan review
+```bash
+npm run studio -- render new 1 --now        # suara, subtitle, render 1080x1920
+npm run studio -- review run 1              # preview dan pemeriksaan kualitas
+# buka workspace/renders/<...>/review.html, tonton dan dengarkan
+npm run studio -- review approve 1 --ai-disclosure yes --manual-checked --accept-warnings
+```
+Keputusan ada di Anda: `--ai-disclosure` wajib dipilih sendiri, dan `review revise 1 --note "..."` mengembalikan untuk perbaikan.
+
+### 4. Publikasi (YouTube)
+Siapkan klien OAuth dulu (lihat bab Publikasi), lalu:
+```bash
+npm run studio -- publish keygen                              # tempel TOKEN_ENCRYPTION_KEY ke .env
+npm run studio -- publish login <idAkun> --analytics
+npm run studio -- publish run 1 --account <idAkun> --privacy private --made-for-kids no
+```
+Mulai dengan `--privacy private` untuk unggahan uji.
+
+### 5. Jadwal dan analytics
+```bash
+npm run studio -- schedule add 1 --account <idAkun> --next-slot --privacy private --made-for-kids no
+npm run studio -- schedule calendar
+npm run scheduler                           # menerbitkan sesuai jadwal; komputer harus menyala
+npm run studio -- analytics report
+```
+
+### Lainnya
+- `npm run dev` membuka Remotion Studio untuk melihat tampilan.
+- `npm run typecheck`, `npm test`, dan `npm run test:render` (render sungguhan).
+- Rancangan dan keputusan: `docs/ARCHITECTURE.md` dan `docs/IMPLEMENTATION_ROADMAP.md`.
 
 ## Setup
 Butuh Node.js 24+.
