@@ -1,12 +1,13 @@
+import { typingSpeed } from "../lib/text";
 import { tokenizeLine, type TokenKind } from "../lib/code";
-import { useAnimFrame, type Theme } from "../lib/theme";
+import { useAnimFrame, withAlpha, type Theme } from "../lib/theme";
 
 type Props = { code: string; title?: string; theme: Theme; width: number; fontSize?: number; delay?: number };
 
 /** Editor-style window with a typewriter code reveal and simple highlighting. */
 export const CodeWindow: React.FC<Props> = ({ code, title = "Terminal", theme, width, fontSize = 46, delay = 8 }) => {
   const frame = useAnimFrame(theme);
-  const typed = Math.floor(Math.max(0, frame - delay) * 1.6);
+  const typed = Math.floor(Math.max(0, frame - delay) * typingSpeed(code.length, 1.6, 90));
   const colorOf: Record<TokenKind, string> = {
     keyword: theme.colors.accent,
     flag: theme.colors.secondary,
@@ -31,11 +32,11 @@ export const CodeWindow: React.FC<Props> = ({ code, title = "Terminal", theme, w
         borderRadius: 28,
         overflow: "hidden",
         backgroundColor: theme.colors.surface,
-        border: `3px solid ${theme.colors.muted}55`,
+        border: `3px solid ${withAlpha(theme.colors.muted, 0.33)}`,
         boxShadow: "0 24px 60px rgba(0,0,0,0.35)",
       }}
     >
-      <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "20px 28px", backgroundColor: `${theme.colors.muted}22` }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "20px 28px", backgroundColor: withAlpha(theme.colors.muted, 0.13) }}>
         {["#FF5F56", "#FFBD2E", "#27C93F"].map((c) => (
           <span key={c} style={{ width: 22, height: 22, borderRadius: 11, backgroundColor: c }} />
         ))}

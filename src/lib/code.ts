@@ -1,7 +1,7 @@
 export type TokenKind = "keyword" | "flag" | "string" | "comment" | "plain";
 export type Token = { text: string; kind: TokenKind };
 
-/** Tiny shell/Dockerfile-flavoured tokenizer; enough for readable highlighting. */
+/** Tiny command-line tokenizer: the first word of a line is the command, `-x` words are flags, quotes are strings. */
 export const tokenizeLine = (line: string): Token[] => {
   if (line.trimStart().startsWith("#")) return [{ text: line, kind: "comment" }];
   const parts = line.match(/\s+|"[^"]*"?|[^\s"]+/g) ?? [];
@@ -12,7 +12,7 @@ export const tokenizeLine = (line: string): Token[] => {
     seenWord = true;
     if (text.startsWith('"')) return { text, kind: "string" };
     if (text.startsWith("-")) return { text, kind: "flag" };
-    if (first && (/^[A-Z]{2,}$/.test(text) || text === "docker")) return { text, kind: "keyword" };
+    if (first) return { text, kind: "keyword" };
     return { text, kind: "plain" };
   });
 };

@@ -24,6 +24,12 @@ const common = {
   }),
 };
 
+/**
+ * Composition the production pipeline renders. Its defaults hold only the required fields, so nothing
+ * optional (images, theme, audio) leaks into a video from the example content, as it does with `ReelsVideo`.
+ */
+const neutral: ReelContent = { style: "whiteboard", title: "Title", subtitle: "", points: [{ text: "Point" }], outro: "End", durationSeconds: 12 };
+
 /** Same Docker content, one composition per style. */
 const EXAMPLES: { id: string; style: StyleId }[] = [
   { id: "DockerWhiteboard", style: "whiteboard" },
@@ -35,6 +41,7 @@ export const Root: React.FC = () => (
   <>
     {/* Style comes from content/default.json (or --props). */}
     <Composition id="ReelsVideo" {...common} defaultProps={content} />
+    <Composition id="Reel" {...common} durationInFrames={durationOf(neutral)} defaultProps={neutral} />
     {EXAMPLES.map(({ id, style }) => (
       <Composition key={id} id={id} {...common} defaultProps={{ ...content, style }} />
     ))}

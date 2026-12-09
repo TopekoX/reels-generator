@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Img, staticFile } from "remotion";
-import type { Theme } from "../lib/theme";
+import { usePlaceholders } from "../lib/options";
+import { withAlpha, type Theme } from "../lib/theme";
 
 type Props = {
   /** Path relative to public/. Falls back to a placeholder if absent or unloadable. */
@@ -13,6 +14,7 @@ type Props = {
 
 export const ImageSlot: React.FC<Props> = ({ src, theme, width, height, style }) => {
   const [failed, setFailed] = useState(false);
+  const placeholders = usePlaceholders();
   const box: React.CSSProperties = {
     width,
     height,
@@ -25,12 +27,14 @@ export const ImageSlot: React.FC<Props> = ({ src, theme, width, height, style })
   };
 
   if (!src || failed) {
+    // Production videos leave the slot out instead of showing a grey box.
+    if (!placeholders) return null;
     return (
       <div
         style={{
           ...box,
           border: `6px dashed ${theme.colors.muted}`,
-          backgroundColor: `${theme.colors.muted}22`,
+          backgroundColor: withAlpha(theme.colors.muted, 0.13),
         }}
       >
         <svg width={width * 0.35} height={width * 0.35} viewBox="0 0 100 100" fill="none">

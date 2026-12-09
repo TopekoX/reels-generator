@@ -1,0 +1,20 @@
+# systemd user service. Install:
+#   mkdir -p ~/.config/systemd/user && cp deploy/reels-scheduler.service ~/.config/systemd/user/
+#   (edit WorkingDirectory and ExecStart to this clone's path and your node binary: `which node`)
+#   systemctl --user daemon-reload && systemctl --user enable --now reels-scheduler
+#   loginctl enable-linger $USER      # keep running after logout
+#   journalctl --user -u reels-scheduler -f
+[Unit]
+Description=Reels Generator scheduler
+
+[Service]
+WorkingDirectory=/PATH/TO/reels-generator
+ExecStart=/usr/bin/node worker/scheduler.ts
+Restart=on-failure
+RestartSec=10
+# Stop signal lets the current job finish before exit.
+KillSignal=SIGTERM
+TimeoutStopSec=120
+
+[Install]
+WantedBy=default.target

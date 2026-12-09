@@ -11,7 +11,13 @@ export const fakeWav = (): Buffer => {
   b.write("RIFF", 0);
   b.write("WAVEfmt ", 8);
   b.writeUInt32LE(16, 16);
+  // A complete PCM header (mono, 8 kHz, 16-bit), so real tools such as ffprobe accept the file too.
+  b.writeUInt16LE(1, 20);
+  b.writeUInt16LE(1, 22);
+  b.writeUInt32LE(8000, 24);
   b.writeUInt32LE(16000, 28);
+  b.writeUInt16LE(2, 32);
+  b.writeUInt16LE(16, 34);
   b.write("data", 36);
   b.writeUInt32LE(16000, 40);
   return b;

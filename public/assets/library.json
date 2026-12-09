@@ -1,0 +1,14 @@
+[
+  {
+    "file": "assets/container.svg",
+    "keywords": ["container", "kontainer", "paket", "kotak", "package", "box"],
+    "license": "Original untuk repositori ini",
+    "source": "public/assets/container.svg"
+  },
+  {
+    "file": "assets/laptop.svg",
+    "keywords": ["laptop", "komputer", "computer", "perangkat", "device"],
+    "license": "Original untuk repositori ini",
+    "source": "public/assets/laptop.svg"
+  }
+]

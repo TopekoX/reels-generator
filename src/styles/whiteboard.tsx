@@ -3,7 +3,7 @@ import { AnimatedText } from "../components/AnimatedText";
 import { HandUnderline } from "../components/HandUnderline";
 import { ImageSlot } from "../components/ImageSlot";
 import type { SceneProps, StyleDefinition } from "../components/StyledVideo";
-import { safeBottom, useAnimFrame, type Theme } from "../lib/theme";
+import { safeBottom, useAnimFrame, withAlpha, type Theme } from "../lib/theme";
 
 const column = (theme: Theme): React.CSSProperties => ({
   justifyContent: "center",
@@ -24,7 +24,7 @@ const Background: StyleDefinition["Background"] = ({ theme }) => (
   <AbsoluteFill
     style={{
       backgroundColor: theme.colors.background,
-      backgroundImage: `linear-gradient(${theme.colors.muted}22 2px, transparent 2px), linear-gradient(90deg, ${theme.colors.muted}22 2px, transparent 2px)`,
+      backgroundImage: `linear-gradient(${withAlpha(theme.colors.muted, 0.13)} 2px, transparent 2px), linear-gradient(90deg, ${withAlpha(theme.colors.muted, 0.13)} 2px, transparent 2px)`,
       backgroundSize: "90px 90px",
     }}
   />

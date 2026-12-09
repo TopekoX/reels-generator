@@ -3,9 +3,9 @@ import path from "node:path";
 
 const MAX_BYTES = 200_000;
 
-/** Reads a .txt/.md file that really lives inside the inbox (symlinks are resolved). */
-export const readInboxFile = async (file: string, inbox: string): Promise<{ name: string; text: string }> => {
-  if (!/\.(txt|md)$/i.test(file)) throw new Error(`hanya file .txt atau .md: ${file}`);
+/** Reads a file that really lives inside the inbox (symlinks are resolved). Only .txt and .md unless `extensions` says otherwise. */
+export const readInboxFile = async (file: string, inbox: string, extensions: string[] = ["txt", "md"]): Promise<{ name: string; text: string }> => {
+  if (!new RegExp(`\\.(${extensions.join("|")})$`, "i").test(file)) throw new Error(`hanya file ${extensions.map((e) => `.${e}`).join(" atau ")}: ${file}`);
   const root = await realpath(inbox);
   const target = await realpath(path.resolve(inbox, file)).catch(() => realpath(path.resolve(file))).catch(() => {
     throw new Error(`file tidak ditemukan: ${file} (taruh di ${inbox})`);
