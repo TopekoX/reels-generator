@@ -1,0 +1,17 @@
+{
+  "label": "Whiteboard gelap",
+  "base": "whiteboard",
+  "theme": {
+    "colors": {
+      "background": "#1B1B22",
+      "surface": "#26262F",
+      "text": "#F4F4F6",
+      "muted": "#9A9AA6",
+      "accent": "#4DABF7",
+      "secondary": "#FF8787",
+      "highlight": "#FFD43B",
+      "captionBg": "rgba(0,0,0,0.85)",
+      "captionText": "#FFFFFF"
+    }
+  }
+}

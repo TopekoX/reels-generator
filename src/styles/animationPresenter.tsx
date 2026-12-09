@@ -3,12 +3,12 @@ import { AnimatedText } from "../components/AnimatedText";
 import { ImageSlot } from "../components/ImageSlot";
 import { PresenterAvatar } from "../components/PresenterAvatar";
 import type { SceneProps, StyleDefinition } from "../components/StyledVideo";
-import { safeBottom, useAnimFrame, type Theme } from "../lib/theme";
+import { safeBottom, useAnimFrame, withAlpha, type Theme } from "../lib/theme";
 
 const Background: StyleDefinition["Background"] = ({ theme }) => (
   <AbsoluteFill
     style={{
-      background: `linear-gradient(170deg, ${theme.colors.background} 0%, ${theme.colors.highlight}55 100%)`,
+      background: `linear-gradient(170deg, ${theme.colors.background} 0%, ${withAlpha(theme.colors.highlight, 0.33)} 100%)`,
     }}
   />
 );
@@ -48,7 +48,7 @@ const Intro: React.FC<SceneProps> = ({ content, theme }) => (
 );
 
 const Point: React.FC<SceneProps> = ({ theme, point }) => (
-  <AbsoluteFill style={{ padding: theme.layout.padding, paddingTop: 150, paddingBottom: safeBottom(theme), gap: 40, alignItems: "center" }}>
+  <AbsoluteFill style={{ padding: theme.layout.padding, paddingTop: 150, paddingBottom: safeBottom(theme), gap: 40, alignItems: "center", justifyContent: point!.image ? undefined : "center" }}>
     <ImageSlot
       src={point!.image}
       theme={theme}
@@ -56,7 +56,7 @@ const Point: React.FC<SceneProps> = ({ theme, point }) => (
       height={500}
       style={{ backgroundColor: theme.colors.surface, border: `6px solid ${theme.colors.text}`, boxShadow: `0 20px 0 ${theme.colors.secondary}` }}
     />
-    <div style={{ display: "flex", alignItems: "flex-end", gap: 10, width: "100%", marginTop: "auto" }}>
+    <div style={{ display: "flex", alignItems: "flex-end", gap: 10, width: "100%", marginTop: point!.image ? "auto" : undefined }}>
       <PresenterAvatar theme={theme} size={340} />
       <Bubble theme={theme} text={point!.text} />
     </div>

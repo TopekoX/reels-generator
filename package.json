@@ -12,6 +12,7 @@
     "db:migrate": "node db/migrate.ts",
     "studio": "node cli/studio.ts",
     "worker": "node worker/index.ts",
+    "scheduler": "node worker/scheduler.ts",
     "dev": "remotion studio src/index.ts",
     "render": "remotion render src/index.ts ReelsVideo out/reel.mp4 --props=content/default.json",
     "still": "remotion still src/index.ts DockerWhiteboard out/still-whiteboard.png --frame=90 && remotion still src/index.ts DockerPresenter out/still-presenter.png --frame=240 && remotion still src/index.ts DockerCode out/still-code.png --frame=240",

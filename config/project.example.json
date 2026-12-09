@@ -17,6 +17,8 @@
     "maxFetches": 5,
     "windowDays": 30
   },
+  "planning": { "model": "claude-sonnet-5-5", "ideasPerBatch": 5, "maxUsdPerTask": 0.5 },
+  "production": { "subtitles": true, "narrationVolume": 1 },
   "competitors": [],
   "researchSources": [],
   "accounts": [],

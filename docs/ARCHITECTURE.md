@@ -132,7 +132,7 @@ Tujuannya memahami pola. QC memberi peringatan bila naskah terlalu mirip teks su
 
 ## 14. Platform publikasi
 
-Hasil pembacaan dokumentasi resmi pada 2026-12-07. Bukan spesifikasi endpoint; verifikasi ulang sebelum implementasi.
+Hasil pembacaan dokumentasi resmi pada 2026-12-07. Pembaruan 2026-12-09: dokumentasi YouTube kini menyatakan proyek belum diaudit tidak dipaksa privat. Bukan spesifikasi endpoint; verifikasi ulang sebelum implementasi.
 
 | Platform | Prasyarat dan batas | Jadwal bawaan | Belum terverifikasi |
 |---|---|---|---|

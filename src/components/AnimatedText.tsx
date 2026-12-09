@@ -1,4 +1,6 @@
 import { interpolate, spring, useVideoConfig } from "remotion";
+import { fitSize, typingSpeed } from "../lib/text";
+import { VIDEO } from "../lib/content";
 import { useAnimFrame, type Theme } from "../lib/theme";
 
 type Props = {
@@ -10,6 +12,8 @@ type Props = {
   color?: string;
   delay?: number;
   weight?: number;
+  /** Longest the text may get before it is scaled down. Default 4. */
+  maxLines?: number;
   align?: "left" | "center";
   fontFamily?: string;
 };
@@ -22,14 +26,16 @@ export const AnimatedText: React.FC<Props> = ({
   color,
   delay = 0,
   weight = 800,
+  maxLines = 4,
   align = "center",
   fontFamily,
 }) => {
   const frame = useAnimFrame(theme);
   const { fps } = useVideoConfig();
+  const fitted = fitSize(text, size, { width: VIDEO.width - 2 * theme.layout.padding, maxLines });
   const base: React.CSSProperties = {
     fontFamily: fontFamily ?? theme.fontFamily,
-    fontSize: size,
+    fontSize: fitted,
     fontWeight: weight,
     color: color ?? theme.colors.text,
     textAlign: align,
@@ -37,7 +43,8 @@ export const AnimatedText: React.FC<Props> = ({
   };
 
   if (mode === "type") {
-    const n = Math.floor(Math.max(0, frame - delay) * 1.2);
+    // Always done within about 2 s, however long the text is.
+    const n = Math.floor(Math.max(0, frame - delay) * typingSpeed(text.length, 1.2, 60));
     return <div style={{ ...base, whiteSpace: "pre-wrap" }}>{text.slice(0, n)}</div>;
   }
 
@@ -57,7 +64,7 @@ export const AnimatedText: React.FC<Props> = ({
         display: "flex",
         flexWrap: "wrap",
         justifyContent: align === "center" ? "center" : "flex-start",
-        gap: `0 ${size * 0.25}px`,
+        gap: `0 ${fitted * 0.25}px`,
       }}
     >
       {text.split(" ").map((word, i) => {

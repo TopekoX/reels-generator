@@ -99,6 +99,8 @@ Adapter `AudioService` hanya: menyusun file konten dari storyboard, menjalankan 
 
 Satu perubahan yang kelak diperlukan untuk multi-bahasa, **menunggu persetujuan**: `google` menurunkan `languageCode` dari nama voice (`id-ID-…` → `id-ID`), sehingga perilaku bawaan tidak berubah.
 
+Status Fase 4: adapter ada di `adapters/audio/tts.ts` dan memanggil perintah di atas lewat proses terpisah (batas waktu 10 menit), tanpa mengimpor atau mengubah modul TTS. Perubahan di `src/components/StyledVideo.tsx`: `Narration` menerima `volume` (bawaan 1), dan scene bisa menampilkan subtitle serta bunyi tambahan; teks narasi, nama cache, penulisan atomik, bentuk `audio`, dan timeline (kontrak §5) tidak berubah. Pemeriksaan `git diff` pada `scripts/` kosong untuk Fase 4.
+
 ## 9. Jaring pengaman (terpasang di Fase 1)
 
 Test: `scripts/voice/providers.test.ts`, `scripts/voiceover.test.ts`, `tests/render.integration.ts`. Tag Git `baseline-fase-0` menandai kondisi sebelum Fase 1. Selama Fase 1 modul TTS tidak diubah.

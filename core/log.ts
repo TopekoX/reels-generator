@@ -14,7 +14,7 @@ export const redact = (value: unknown, env: NodeJS.ProcessEnv = process.env): un
     known
       .reduce((acc, secret) => acc.split(secret).join(MASK), s)
       .replace(/\b(Bearer)\s+[\w.~+/=-]+/gi, `$1 ${MASK}`)
-      .replace(/([?&](?:key|api_key|access_token|token|client_secret)=)[^&\s"']+/gi, `$1${MASK}`);
+      .replace(/([?&](?:key|api_key|access_token|token|client_secret|upload_id)=)[^&\s"']+/gi, `$1${MASK}`);
 
   const seen = new Set<object>();
   const walk = (v: unknown): unknown => {
